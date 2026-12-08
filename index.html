@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pill Tab Navigation UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>PILL TAB NAVIGATION<br>UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+<section class="demo">
+<h2>BASIC PILL TAB NAVIGATION</h2>
+<div class="basic-nav" role="tablist" aria-label="Basic navigation tabs">
+  <button class="basic-item active" role="tab" aria-selected="true" data-tab="home">Home</button>
+  <button class="basic-item" role="tab" aria-selected="false" data-tab="profile">Profile</button>
+  <button class="basic-item" role="tab" aria-selected="false" data-tab="settings">Settings</button>
+</div>
+<div class="basic-panel panel" id="basicPanel" role="tabpanel"><span class="panel-icon">⌂</span><div><strong>Home</strong><small>Welcome to your dashboard.</small></div></div>
+</section>
+
+<section class="demo premium-demo">
+<h2>PREMIUM PILL TAB NAVIGATION</h2>
+<div class="premium-nav-wrap">
+<nav class="premium-nav" id="premiumNav" role="tablist" aria-label="Premium navigation tabs">
+  <span class="premium-indicator" id="premiumIndicator"></span>
+  <button class="nav-item active" role="tab" aria-selected="true" data-target="home">
+    <span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span>
+  </button>
+  <button class="nav-item" role="tab" aria-selected="false" data-target="profile">
+    <span class="nav-icon" aria-hidden="true">♙</span><span>Profile</span>
+  </button>
+  <button class="nav-item" role="tab" aria-selected="false" data-target="settings">
+    <span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span>
+  </button>
+</nav>
+</div>
+<div class="premium-panel panel" id="premiumPanel" role="tabpanel"><span class="panel-icon">⌂</span><div><strong>Home</strong><small>Your premium workspace is ready.</small></div><span class="panel-arrow">›</span></div>
+</section>
+
+<section class="code-grid" aria-label="Readable code extracted from video">
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;span class="premium-indicator"&gt;&lt;/span&gt;
+&lt;button class="nav-item active"
+  data-target="home"&gt;
+  &lt;i data-lucide="house"&gt;&lt;/i&gt;
+  &lt;span&gt;Home&lt;/span&gt;
+&lt;/button&gt;
+&lt;button class="nav-item"
+  data-target="profile"&gt;
+  &lt;i data-lucide="user-round"&gt;&lt;/i&gt;
+  &lt;span&gt;Profile&lt;/span&gt;
+&lt;/button&gt;
+&lt;button class="nav-item"
+  data-target="settings"&gt;
+  &lt;i data-lucide="settings-2"&gt;&lt;/i&gt;
+  &lt;span&gt;Settings&lt;/span&gt;
+&lt;/button&gt;</code></pre></div>
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.premium-nav</em> {
+  border: 1px solid #D3CAEA;
+  border-radius: 50px;
+  box-shadow: inset 2px 3px 6px rgba(255,255,255,.85),
+    inset -3px -4px 8px rgba(115,91,168,.12),
+    0 5px 12px rgba(93,73,145,.08);
+}
+
+<em>.premium-indicator</em> {
+  background: linear-gradient(145deg,
+    #9677E3, #7653E8 55%, #6843D5);
+  box-shadow: 0 6px 12px rgba(93,61,180,.24),
+    0 2px 4px rgba(74,47,145,.15),
+    inset 0 2px 3px rgba(255,255,255,.35),
+    inset 0 -3px 5px rgba(65,39,140,.20);
+  transform: translateX(var(--indicator-x));
+  transition: all .4s cubic-bezier(.22,1,.36,1);
+}
+
+<em>.premium-nav .nav-item.active</em> {
+  color: #FFFFFF;
+  font-weight: 600;
+}</code></pre></div>
+<div class="code-window js-code"><div class="window-head"><i></i><i></i><i></i><b>JavaScript</b></div><pre><code>const move = (item) =&gt; {
+  const x = item.offsetLeft - 9;
+  indicator.style.setProperty("--indicator-x", `${x}px`);
+  indicator.style.setProperty("--indicator-width",
+    `${item.offsetWidth}px`);
+};</code></pre></div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>

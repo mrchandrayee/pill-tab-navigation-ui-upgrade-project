@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+:root{--blue:#5481ed;--purple:#7653e8;--ink:#202236}
+body{margin:0;padding:26px 14px 38px;background:#f5f5f9;color:var(--ink);font-family:Inter,Arial,sans-serif}
+.page{width:min(100%,760px);margin:auto}
+.hero{text-align:center;margin:0 0 25px}
+.hero h1{margin:0;color:#2875f4;font-size:clamp(23px,4.5vw,34px);line-height:1.02;letter-spacing:-.5px;font-weight:900}
+.hero p{font-size:11px;font-weight:800;margin:5px 0 0}
+.demo{width:min(100%,600px);margin:0 auto 20px}
+.demo h2{text-align:center;font-size:clamp(14px,2.5vw,18px);font-weight:900;margin:0 0 9px}
+.basic-nav{height:43px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:3px;padding:5px;background:#fff;border-radius:30px;box-shadow:0 7px 18px rgba(32,38,66,.07)}
+.basic-item{height:33px;border:0;border-radius:24px;background:transparent;color:#777d8b;font:500 9px Inter,Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.basic-item.active{background:#5481ed;color:#fff;box-shadow:0 4px 10px rgba(84,129,237,.28)}
+.panel{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid #ececf3;border-radius:12px;margin-top:9px;box-shadow:0 5px 15px rgba(32,38,66,.035);min-height:54px}
+.panel-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#eff3ff;color:#547ce9;font-size:20px}
+.panel strong{display:block;font-size:10px}.panel small{display:block;font-size:8px;color:#969baa;margin-top:3px}
+.premium-demo{margin-top:21px}
+.premium-nav-wrap{padding:1px}
+.premium-nav{--indicator-x:0px;--indicator-width:calc((100% - 18px)/3);height:47px;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:0;padding:5px 6px;border:1px solid #d3caea;border-radius:50px;background:linear-gradient(145deg,#f7f4ff,#e9e3f8);box-shadow:inset 2px 3px 6px rgba(255,255,255,.85),inset -3px -4px 8px rgba(115,91,168,.12),0 5px 12px rgba(93,73,145,.08)}
+.premium-indicator{position:absolute;z-index:0;left:0;top:5px;width:var(--indicator-width);height:calc(100% - 10px);border-radius:50px;background:linear-gradient(145deg,#9677e3,#7653e8 55%,#6843d5);box-shadow:0 6px 12px rgba(93,61,180,.24),0 2px 4px rgba(74,47,145,.15),inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 5px rgba(65,39,140,.2);transform:translateX(var(--indicator-x));transition:transform .4s cubic-bezier(.22,1,.36,1),width .3s}
+.nav-item{position:relative;z-index:1;height:35px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:50px;background:transparent;color:#77718b;font:500 9px Inter,Arial,sans-serif;cursor:pointer;transition:color .2s,font-weight .2s}
+.nav-item.active{color:#fff;font-weight:600}
+.nav-icon{font-size:12px;line-height:1}
+.premium-panel{border-color:#e5def5;background:linear-gradient(120deg,#fff,#faf8ff);box-shadow:0 8px 20px rgba(93,73,145,.07)}
+.premium-panel .panel-icon{background:#f0eaff;color:#7957df}
+.panel-arrow{margin-left:auto;color:#a49bb9;font-size:20px}
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:26px auto 0;max-width:760px}
+.code-window{background:#1e1e1e;color:#d4d4d4;min-width:0;overflow:hidden}
+.window-head{height:24px;display:flex;align-items:center;gap:5px;padding:0 8px;position:relative}
+.window-head i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.window-head i:nth-child(2){background:#ffbd2e}.window-head i:nth-child(3){background:#28c840}
+.window-head b{position:absolute;left:50%;transform:translateX(-50%);font-size:8px;color:#aaa}
+.code-window pre{margin:0;padding:8px;font:6.3px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.code-window em{font-style:normal;color:#a9d5ff}
+.js-code{grid-column:1/-1}
+footer{text-align:center;color:#2875f4;font-size:clamp(15px,3vw,21px);font-weight:900;margin:23px 0 0}
+button:focus-visible{outline:3px solid #c8bbff;outline-offset:2px}
+@media(max-width:480px){body{padding:21px 10px 30px}.premium-nav{height:45px}.nav-item{font-size:8px;gap:4px}.nav-icon{font-size:11px}.panel{padding:10px}.code-grid{gap:5px}.code-window pre{font-size:5.4px;padding:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
